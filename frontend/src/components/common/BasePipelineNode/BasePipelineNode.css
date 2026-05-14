@@ -1,0 +1,150 @@
+.base-node {
+  min-width: 180px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--node-shadow);
+  overflow: visible;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.base-node:hover {
+  box-shadow: var(--node-shadow-hover);
+  /* transform: translateY(-4px) scale(1.02); */
+  border-color: var(--node-color);
+}
+
+.node-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.node-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.node-delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-delete-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+.node-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--node-color);
+}
+
+.node-label {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.node-content {
+  padding: 16px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.node-handle {
+  width: 12px !important;
+  height: 12px !important;
+  border: 3px solid white !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease !important;
+  z-index: 20;
+}
+
+.node-handle:hover {
+  width: 14px !important;
+  height: 14px !important;
+  box-shadow: 0 0 12px var(--node-color);
+}
+
+.node-input-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  gap: 6px;
+}
+
+.node-input, .node-select, .node-textarea {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.2s;
+  background: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.node-input:focus, .node-select:focus, .node-textarea:focus {
+  border-color: var(--node-color);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.node-textarea {
+  resize: none;
+  min-height: 40px;
+}
+
+.node-description {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .base-node {
+    min-width: 140px;
+  }
+
+  .node-header {
+    padding: 8px 12px;
+  }
+
+  .node-content {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .node-handle {
+    width: 10px !important;
+    height: 10px !important;
+    border-width: 2px !important;
+  }
+}
